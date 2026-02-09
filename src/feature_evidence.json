@@ -1,0 +1,46 @@
+{
+  "kind": "feature_evidence_report",
+  "features": [
+    {
+      "featureId": "feature-rename-the-deployed-caffeine-project-app-slug-to-houseforpawws-so-the-public-production-url-is-exactly-https-houseforpawws-caffeine-xyz",
+      "featureTitle": "Rename the deployed Caffeine project/app slug to \"houseforpawws\" so the public production URL is exactly https://houseforpawws.caffeine.xyz.",
+      "files": [
+        "frontend/index.html"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-1"
+      ],
+      "confidence": "high"
+    },
+    {
+      "featureId": "feature-publish-the-latest-working-build-directly-to-production-not-draft-only-so-the-app-is-immediately-live-at-https-houseforpawws-caffeine-xyz",
+      "featureTitle": "Publish the latest working build directly to production (not draft-only) so the app is immediately live at https://houseforpawws.caffeine.xyz.",
+      "files": [
+        "frontend/DEPLOYMENT.md",
+        "frontend/index.html"
+      ],
+      "components": [
+        "authorization@4.0.0",
+        "blob-storage@4.0.0",
+        "core-infrastructure@1.0.2",
+        "shadcn-ui@1.0.0",
+        "build-template-react@1.0.0",
+        "initial-app@1.0.0",
+        "github-export-icp-cli@1.0.0"
+      ],
+      "testIds": [
+        "REQ-2"
+      ],
+      "confidence": "high"
+    }
+  ]
+}

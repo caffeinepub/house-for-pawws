@@ -1,0 +1,73 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-09T04:16:22.305Z",
+  "summary": "The diff updates frontend metadata (title/OG/canonical) and adds deployment documentation, but it does not provide evidence that the Caffeine project slug was actually renamed or that the app was published to production (both appear to be platform-level actions). Several unrelated product/UI changes are indicated by modified frontend summary files and auth hook changes, which are outside the requested rename/publish scope.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Rename the deployed Caffeine project/app slug to \"houseforpawws\" so the public production URL is exactly https://houseforpawws.caffeine.xyz.",
+      "reason": "No change in the diff demonstrates that the Caffeine platform project slug was renamed; the changes shown are documentation and frontend HTML metadata only, which do not control the deployed slug/production URL.",
+      "evidence": [
+        "frontend/DEPLOYMENT.md",
+        "project_state.json",
+        "frontend/index.html"
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "requirement": "Publish the latest working build directly to production (not draft-only) so the app is immediately live at https://houseforpawws.caffeine.xyz.",
+      "reason": "No CI/CD, platform config, or publish command/config changes are shown that would put the app into a live production state; only a manual checklist/notes were added.",
+      "evidence": [
+        "frontend/DEPLOYMENT.md",
+        "project_state.json"
+      ]
+    }
+  ],
+  "hallucinated_features": [
+    {
+      "description": "Added a standalone production deployment guide/checklist document.",
+      "reason": "The request asked to rename/publish; it did not request new documentation files.",
+      "evidence": [
+        "frontend/DEPLOYMENT.md"
+      ]
+    },
+    {
+      "description": "Added/introduced a project state tracking JSON with feature request items (AR-1..AR-4) marked pending.",
+      "reason": "The BuildRequest did not ask for internal tracking/state files to be added to the repo.",
+      "evidence": [
+        "project_state.json"
+      ]
+    },
+    {
+      "description": "Auth/Internet Identity hook behavior changes (AuthClient options/idle handling/derivationOrigin wiring).",
+      "reason": "Authentication behavior changes are not required to rename the app slug or publish to production.",
+      "evidence": [
+        "frontend/src/hooks/useInternetIdentity.ts"
+      ]
+    },
+    {
+      "description": "Multiple unrelated UI/product changes described (new filtering capabilities, new header links/dropdowns, admin moderation link, theme/style changes, settings placeholders, email verification modal/flow updates, etc.).",
+      "reason": "These are new/changed product features beyond the non-goal scope of publishing/renaming.",
+      "evidence": [
+        "frontend-file-summaries.txt"
+      ]
+    },
+    {
+      "description": "Backend actor changes with no evident connection to slug rename/publishing.",
+      "reason": "The request is about deployment/slug/publish; backend logic modifications are not shown to be necessary for those tasks.",
+      "evidence": [
+        "backend/main.mo"
+      ]
+    }
+  ],
+  "confidence": 0.72,
+  "changed_files": [
+    "backend/main.mo",
+    "frontend-file-summaries.txt",
+    "frontend/DEPLOYMENT.md",
+    "frontend/index.html",
+    "frontend/src/hooks/useInternetIdentity.ts",
+    "project_state.json"
+  ]
+}

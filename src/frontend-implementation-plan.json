@@ -1,0 +1,53 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "House for Pawws — branded production publish readiness (frontend)",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Ensure the UI/metadata consistently reflects the branded name \"House for Pawws\" after the slug rename to houseforpawws.",
+      "acceptanceCriteria": [
+        "Opening https://houseforpawws.caffeine.xyz loads the House for Pawws app.",
+        "The URL is the branded slug (houseforpawws), not an old/expired draft URL.",
+        "The app name/branding remains \"House for Pawws\" in the UI (e.g., header) after the rename."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Update HTML document metadata to match the branded app name (change the <title> from the duplicate/draft text to \"House for Pawws\") and add standard branding metadata suitable for the production URL (e.g., canonical/OG URL pointing to https://houseforpawws.caffeine.xyz), without introducing new pages or redesign."
+        },
+        {
+          "path": "frontend/public/assets/generated/paw-icon-transparent.dim_64x64.png",
+          "operation": "create",
+          "description": "Add the generated brand icon as a static frontend asset at the exact path frontend/public/assets/generated/paw-icon-transparent.dim_64x64.png so it can be referenced by frontend/index.html for favicon/app icon usage."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Wire the generated icon into the document head (favicon/app icon) referencing frontend/public/assets/generated/paw-icon-transparent.dim_64x64.png."
+        }
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "summary": "Add frontend-side publishing notes to ensure the latest build is pushed live to production (not draft-only) for https://houseforpawws.caffeine.xyz.",
+      "acceptanceCriteria": [
+        "The app is in a published/live (production) state rather than requiring a draft review state to access.",
+        "A user can access the app without seeing a message indicating there is no draft available (production URL works regardless of draft expiration)."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/DEPLOYMENT.md",
+          "operation": "create",
+          "description": "Document the exact non-code steps/checklist for publishing the current build to production under the slug \"houseforpawws\" (including verifying the production URL works and does not depend on draft availability), keeping scope limited to publish/rename operations."
+        },
+        {
+          "path": "frontend/index.html",
+          "operation": "modify",
+          "description": "Ensure any production-facing metadata in the HTML head (title/URL meta) aligns with a live deployment at https://houseforpawws.caffeine.xyz so the production publish presents correct branding when shared/bookmarked."
+        }
+      ]
+    }
+  ]
+}

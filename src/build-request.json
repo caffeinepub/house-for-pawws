@@ -1,0 +1,60 @@
+{
+  "kind": "build_request",
+  "title": "Publish House for Pawws under branded URL (houseforpawws)",
+  "priority": "high",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Rename the deployed Caffeine project/app slug to \"houseforpawws\" so the public production URL is exactly https://houseforpawws.caffeine.xyz.",
+      "target": "unknown",
+      "source": {
+        "messageIds": [
+          "msg-15",
+          "msg-19"
+        ],
+        "quotes": [
+          "START THE URL CHANGE AND PUBLISH",
+          "publish"
+        ]
+      },
+      "acceptanceCriteria": [
+        "Opening https://houseforpawws.caffeine.xyz loads the House for Pawws app.",
+        "The URL is the branded slug (houseforpawws), not an old/expired draft URL.",
+        "The app name/branding remains \"House for Pawws\" in the UI (e.g., header) after the rename."
+      ]
+    },
+    {
+      "id": "REQ-2",
+      "text": "Publish the latest working build directly to production (not draft-only) so the app is immediately live at https://houseforpawws.caffeine.xyz.",
+      "target": "unknown",
+      "source": {
+        "messageIds": [
+          "msg-11",
+          "msg-15",
+          "msg-19"
+        ],
+        "quotes": [
+          "yes but just directly publish it",
+          "START THE URL CHANGE AND PUBLISH",
+          "publish"
+        ]
+      },
+      "acceptanceCriteria": [
+        "The app is in a published/live (production) state rather than requiring a draft review state to access.",
+        "A user can access the app without seeing a message indicating there is no draft available (production URL works regardless of draft expiration)."
+      ]
+    }
+  ],
+  "constraints": [
+    "Backend must remain a single Motoko actor in backend/main.mo; only add backend/migration.mo if an upgrade requires state migration.",
+    "Do not modify any files under frontend/src/components/ui or any frontend immutablePaths listed in SYSTEM_CONTEXT."
+  ],
+  "nonGoals": [
+    "Implementing new product features unrelated to publishing/renaming (e.g., new pages, new admin capabilities, new chat features).",
+    "Changing the app’s visual theme or redesigning UI components beyond what is necessary to reflect the renamed project/URL."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

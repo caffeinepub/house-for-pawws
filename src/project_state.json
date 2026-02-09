@@ -1,0 +1,45 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "House for Pawws app deployment project focused on renaming the project to \"houseforpawws\", updating to the branded URL (https://houseforpawws.caffeine.xyz), and publishing the latest version directly (no draft).",
+  "architectural_notes": [],
+  "known_issues": [
+    "Project rename/URL change not being applied despite credits being used; user reports still not seeing expected branded URL/draft state mismatch."
+  ],
+  "isFixRequest": true,
+  "existing_features": [
+    {
+      "id": "feature-rename-the-deployed-caffeine-project-app-slug-to-houseforpawws-so-the-public-production-url-is-exactly-https-houseforpawws-caffeine-xyz",
+      "title": "Rename the deployed Caffeine project/app slug to \"houseforpawws\" so the public production URL is exactly https://houseforpawws.caffeine.xyz.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    },
+    {
+      "id": "feature-publish-the-latest-working-build-directly-to-production-not-draft-only-so-the-app-is-immediately-live-at-https-houseforpawws-caffeine-xyz",
+      "title": "Publish the latest working build directly to production (not draft-only) so the app is immediately live at https://houseforpawws.caffeine.xyz.",
+      "reqIds": [
+        "REQ-2"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Rename project to \"houseforpawws\" so the public URL becomes https://houseforpawws.caffeine.xyz",
+      "reqIds": [],
+      "status": "pending"
+    },
+    {
+      "id": "AR-2",
+      "summary": "Publish the latest build directly to production (skip/avoid draft stage)",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "House for Pawws",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}
